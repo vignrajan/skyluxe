@@ -1,0 +1,436 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ─── Luxury Dark Theme — Skyluxe ─────────────────────────────────────── */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Inline Theme Tokens (Tailwind v4 pattern) ─────────────────────── */
+@theme inline {
+  /* Backgrounds */
+  --color-bg-primary:    #000000;
+  --color-bg-secondary:  #0a0a0a;
+  --color-bg-card:       #111111;
+  --color-bg-glass:      rgba(255, 255, 255, 0.04);
+  --color-bg-glass-md:   rgba(255, 255, 255, 0.08);
+
+  /* Accent colors */
+  --color-accent-pink:   #FF2D78;
+  --color-accent-purple: #9B30FF;
+  --color-accent-gold:   #C9A84C;
+
+  /* Text — Apple's exact dark-mode color values */
+  --color-text-primary:   #F5F5F7;   /* Apple primary label */
+  --color-text-secondary: #86868B;   /* Apple secondary label */
+  --color-text-tertiary:  #6E6E73;   /* Apple tertiary label */
+  --color-text-muted:     #3A3A3C;   /* Apple quaternary label */
+
+  /* Borders */
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+  --color-border-glow:  rgba(255, 45, 120, 0.4);
+
+  /* Gradients as background-image tokens */
+  --background-gradient-cta: linear-gradient(135deg, #FF2D78 0%, #9B30FF 100%);
+  --background-gradient-vip: linear-gradient(135deg, #9B30FF 0%, #FF2D78 50%, #C9A84C 100%);
+  --background-gradient-card-hover: linear-gradient(180deg, transparent 60%, rgba(255, 45, 120, 0.15) 100%);
+  --background-gradient-hero: linear-gradient(135deg, #FF2D78 0%, #9B30FF 100%);
+
+  /* Box shadows (glow system) */
+  --shadow-glow-pink:   0 0 40px rgba(255, 45, 120, 0.4);
+  --shadow-glow-purple: 0 0 40px rgba(155, 48, 255, 0.4);
+  --shadow-glow-gold:   0 0 40px rgba(201, 168, 76, 0.4);
+  --shadow-glow-sm-pink: 0 0 20px rgba(255, 45, 120, 0.2);
+
+  /* Font families — Apple SF Pro system stack */
+  --font-display: -apple-system, BlinkMacSystemFont, var(--font-inter), "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-sans:    -apple-system, BlinkMacSystemFont, var(--font-inter), "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  /* Keep serif as rare accent only */
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Spacing scale */
+  --spacing-section:    120px;
+  --spacing-section-sm: 80px;
+  --spacing-card:       32px;
+  --spacing-card-sm:    20px;
+
+  /* Radius scale */
+  --radius-glass: 20px;
+  --radius-pill:  9999px;
+
+  /* shadcn compatible tokens (dark luxury override) */
+  --color-background: var(--color-bg-primary);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-bg-card);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-bg-card);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary: var(--color-accent-pink);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-bg-glass-md);
+  --color-secondary-foreground: var(--color-text-primary);
+  --color-muted: var(--color-bg-card);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-accent: var(--color-accent-purple);
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-border: var(--color-border-glass);
+  --color-input: var(--color-bg-glass);
+  --color-ring: var(--color-accent-pink);
+  --radius: 0.75rem;
+}
+
+/* ─── CSS Custom Properties (runtime values) ─────────────────────────── */
+:root {
+  --background: #000000;
+  --foreground: #F5F5F7;
+  --card: #111111;
+  --card-foreground: #F5F5F7;
+  --popover: #111111;
+  --popover-foreground: #F5F5F7;
+  --primary: #FF2D78;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #F5F5F7;
+  --muted: #111111;
+  --muted-foreground: #86868B;
+  --accent: #9B30FF;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.04);
+  --ring: #FF2D78;
+  --radius: 0.75rem;
+
+  /* Apple dark-mode text values */
+  --apple-label:           #F5F5F7;
+  --apple-secondary-label: #86868B;
+  --apple-tertiary-label:  #6E6E73;
+  --apple-quaternary-label:#3A3A3C;
+
+  /* Accent colors */
+  --accent-pink:   #FF2D78;
+  --accent-purple: #9B30FF;
+  --accent-gold:   #C9A84C;
+
+  --gradient-cta: linear-gradient(135deg, #FF2D78 0%, #9B30FF 100%);
+  --gradient-vip: linear-gradient(135deg, #9B30FF 0%, #FF2D78 50%, #C9A84C 100%);
+  --gradient-card-hover: linear-gradient(180deg, transparent 60%, rgba(255, 45, 120, 0.15) 100%);
+
+  --shadow-glow-pink:   0 0 40px rgba(255, 45, 120, 0.4);
+  --shadow-glow-purple: 0 0 40px rgba(155, 48, 255, 0.4);
+  --shadow-glow-gold:   0 0 40px rgba(201, 168, 76, 0.4);
+
+  color-scheme: dark;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    @apply scroll-smooth;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+    outline-color: rgba(255, 45, 120, 0.5);
+    box-sizing: border-box;
+  }
+
+  /* Text selection */
+  ::selection {
+    background-color: rgba(255, 45, 120, 0.3);
+    color: #ffffff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 45, 120, 0.4);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 45, 120, 0.7);
+  }
+
+  /* Headings — Apple style: semibold, tight tracking, sans-serif */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: #F5F5F7;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid rgba(255, 45, 120, 0.6);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Smooth image rendering */
+  img, video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ─── Glassmorphism Utilities ─────────────────────────────────────────── */
+@layer utilities {
+
+  /* Base glass card */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+  }
+
+  .glass-md {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+  }
+
+  .glass-sm {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+  }
+
+  /* Glass hover states */
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 45, 120, 0.3);
+    box-shadow: 0 0 40px rgba(255, 45, 120, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .glass-hover-purple:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(155, 48, 255, 0.3);
+    box-shadow: 0 0 40px rgba(155, 48, 255, 0.1);
+  }
+
+  .glass-hover-gold:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(201, 168, 76, 0.4);
+    box-shadow: 0 0 40px rgba(201, 168, 76, 0.15);
+  }
+
+  /* Navbar glass (scroll-activated) */
+  .glass-nav {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* ─── Glow Utilities ─────────────────────────────────────────────── */
+  .glow-pink {
+    box-shadow: 0 0 40px rgba(255, 45, 120, 0.4);
+  }
+
+  .glow-pink-sm {
+    box-shadow: 0 0 20px rgba(255, 45, 120, 0.25);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 40px rgba(155, 48, 255, 0.4);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 40px rgba(201, 168, 76, 0.4);
+  }
+
+  .glow-text-pink {
+    text-shadow: 0 0 30px rgba(255, 45, 120, 0.6);
+  }
+
+  .glow-text-gold {
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.5);
+  }
+
+  /* ─── Gradient Utilities ─────────────────────────────────────────── */
+  .gradient-cta {
+    background: linear-gradient(135deg, #FF2D78 0%, #9B30FF 100%);
+  }
+
+  .gradient-vip {
+    background: linear-gradient(135deg, #9B30FF 0%, #FF2D78 50%, #C9A84C 100%);
+  }
+
+  .gradient-card-hover {
+    background: linear-gradient(180deg, transparent 60%, rgba(255, 45, 120, 0.15) 100%);
+  }
+
+  .gradient-text-pink {
+    background: linear-gradient(135deg, #FF2D78 0%, #9B30FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #C9A84C 0%, #f0d585 50%, #C9A84C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── Premium Blur / Lock Overlays ──────────────────────────────── */
+  .premium-blur {
+    filter: blur(24px);
+    transform: scale(1.05);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .premium-overlay {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ─── Typography Utilities — Apple System ───────────────────────────── */
+
+  /* Display — large hero headlines (SF Pro Display weight 700) */
+  .font-display {
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), "SF Pro Display", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+  }
+
+  /* Title — section headings (SF Pro Display weight 600) */
+  .font-title {
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), "SF Pro Display", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  /* Editorial accent — used sparingly for decorative sub-labels */
+  .font-editorial {
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+  }
+
+  /* Body — Apple body text (SF Pro Text weight 400) */
+  .font-body {
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), "SF Pro Text", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.55;
+  }
+
+  /* Eyebrow — Apple-style label (medium weight, minimal tracking) */
+  .text-eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+    font-size: 0.6875rem;    /* 11px — Apple's exact caption size */
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FF2D78;
+  }
+
+  /* ─── Section Spacing Utilities ─────────────────────────────────── */
+  .section-padding {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .section-padding-sm {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  /* ─── Shimmer Skeleton ──────────────────────────────────────────── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ─── Miscellaneous Utilities ────────────────────────────────────── */
+  .border-glass {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .border-glow {
+    border: 1px solid rgba(255, 45, 120, 0.4);
+  }
+
+  .border-gold {
+    border: 1px solid rgba(201, 168, 76, 0.5);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ─── Masonry Layout ─────────────────────────────────────────────── */
+  .masonry-grid {
+    columns: 1;
+    column-gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .masonry-grid {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      columns: 3;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .masonry-grid {
+      columns: 4;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+}

@@ -1,0 +1,129 @@
+// prisma/schema.prisma
+// Skyluxe — Neon PostgreSQL via Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Admin User (single-row — credentials auth only) ─────────────────────────
+model AdminUser {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  hashedPassword String   // bcrypt hash — no plain-text passwords
+  displayName    String   @default("Skyluxe")
+  tagline        String   @default("Luxury. Elegance. Exclusivity.")
+  bio            String?  @db.Text
+  location       String?
+  avatarUrl      String?  // Cloudinary public_id
+  avatarCloudId  String?  // Cloudinary public_id for deletion
+  ctaPrimaryLabel  String @default("Join OnlyFans")
+  ctaSecondaryLabel String @default("VIP Access")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+// ─── NextAuth Sessions (for DB session strategy) ─────────────────────────────
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  @@map("sessions")
+}
+
+// ─── Social Platform Links ───────────────────────────────────────────────────
+model SocialLink {
+  id        String   @id @default(cuid())
+  platform  String   // "instagram" | "tiktok" | "onlyfans" | "fansly" | ...
+  url       String
+  label     String?
+  clicks    Int      @default(0)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  isPrimary Boolean  @default(false)
+  glowColor String   @default("#FF2D78")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("social_links")
+}
+
+// ─── Media Items (images + videos via Cloudinary) ────────────────────────────
+model MediaItem {
+  id             String    @id @default(cuid())
+  title          String
+  description    String?   @db.Text
+  // Cloudinary fields
+  cloudinaryId   String    // public_id for deletion/transforms
+  cloudinaryUrl  String    // secure_url from upload response
+  thumbnailUrl   String?   // auto-generated thumbnail for videos
+  mediaType      String    // "image" | "video"
+  width          Int?
+  height         Int?
+  duration       Float?    // video duration in seconds
+  fileSize       Int?      // bytes
+  format         String?   // "jpg" | "mp4" | "webp" etc.
+  // Content metadata
+  category       String    // "fashion" | "lifestyle" | "fitness" | "bts" | "travel" | "premium"
+  tags           String[]
+  isPremium      Boolean   @default(false)
+  isDraft        Boolean   @default(true)
+  isTeaser       Boolean   @default(false)  // blurred preview only
+  publishedAt    DateTime?
+  scheduledAt    DateTime? // future publish date
+  sortOrder      Int       @default(0)
+  viewCount      Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("media_items")
+}
+
+// ─── Raw Analytics Events (append-only) ──────────────────────────────────────
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String   // "page_view" | "social_click" | "cta_click" | "media_view"
+  target    String?  // platform name, page path, or media id
+  referrer  String?
+  userAgent String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@map("analytics_events")
+}
+
+// ─── Pre-aggregated Daily Stats (fast dashboard reads) ───────────────────────
+model DailyStats {
+  id           String   @id @default(cuid())
+  date         DateTime @unique @db.Date
+  pageViews    Int      @default(0)
+  socialClicks Int      @default(0)
+  ctaClicks    Int      @default(0)
+  mediaViews   Int      @default(0)
+  newSubs      Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("daily_stats")
+}
+
+// ─── Newsletter Subscribers ──────────────────────────────────────────────────
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  isActive     Boolean  @default(true)
+  source       String?  // "homepage" | "vip_section" | etc.
+  subscribedAt DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}

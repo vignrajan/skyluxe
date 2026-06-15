@@ -1,5 +1,10 @@
 // src/app/api/newsletter/route.ts
+
+export const dynamic = 'force-dynamic'
+
+
 // Newsletter subscription — public endpoint with zod validation + rate limit header
+
 
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'

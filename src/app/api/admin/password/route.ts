@@ -1,4 +1,6 @@
 // src/app/api/admin/password/route.ts — Secure password change
+
+export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'

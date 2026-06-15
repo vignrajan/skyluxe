@@ -1,6 +1,7 @@
 // src/app/gallery/page.tsx
 // Gallery page — SSR initial data fetch + client shell for infinite scroll
 // Public page — no auth required
+export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'

@@ -1,5 +1,10 @@
 // src/app/api/gallery/route.ts
+
+export const dynamic = 'force-dynamic'
+
+
 // Public gallery API — no auth required, only returns published items
+
 
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma, withRetry } from '@/lib/prisma'
@@ -62,6 +67,7 @@ export async function GET(req: NextRequest) {
 }
 
 // Track view count
+
 export async function POST(req: NextRequest) {
   try {
     const { id } = await req.json()

@@ -1,6 +1,12 @@
 // src/app/api/upload/route.ts
+
+export const dynamic = 'force-dynamic'
+
+
 // Cloudinary upload handler — accepts multipart/form-data
+
 // Protected: requires valid NextAuth session
+
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'

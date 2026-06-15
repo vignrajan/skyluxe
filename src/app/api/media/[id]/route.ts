@@ -1,4 +1,6 @@
 // src/app/api/media/[id]/route.ts — PATCH (update), DELETE (single)
+
+export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'

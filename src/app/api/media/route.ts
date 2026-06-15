@@ -1,10 +1,15 @@
 // src/app/api/media/route.ts — GET list, DELETE bulk
+
+export const dynamic = 'force-dynamic'
+
+
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma, withRetry } from '@/lib/prisma'
 import { deleteFromCloudinary } from '@/lib/cloudinary'
 
 // GET /api/media?page=1&limit=20&category=&isPremium=&search=
+
 export async function GET(req: NextRequest) {
   const session = await auth()
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -42,6 +47,7 @@ export async function GET(req: NextRequest) {
 }
 
 // DELETE /api/media — bulk delete by ids[]
+
 export async function DELETE(req: NextRequest) {
   const session = await auth()
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

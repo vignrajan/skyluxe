@@ -1,14 +1,14 @@
 'use client'
 // src/app/login/page.tsx
-// NextAuth credentials login — premium glassmorphism design
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Eye, EyeOff, Lock, Mail, Sparkles, Loader2, AlertCircle } from 'lucide-react'
 
-export default function LoginPage() {
+// Inner component that uses useSearchParams — must be inside <Suspense>
+function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get('callbackUrl') ?? '/admin'
@@ -173,7 +173,6 @@ export default function LoginPage() {
                 boxShadow: '0 0 30px rgba(255,45,120,0.25)',
               }}
             >
-              {/* Shimmer */}
               <motion.div
                 className="absolute inset-0 -skew-x-12 bg-white/10"
                 animate={{ x: ['-200%', '200%'] }}
@@ -199,5 +198,17 @@ export default function LoginPage() {
         </div>
       </motion.div>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex min-h-screen items-center justify-center bg-[#02000a]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#FF2D78]" />
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   )
 }

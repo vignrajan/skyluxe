@@ -1,4 +1,6 @@
 // src/app/admin/page.tsx — Overview dashboard
+export const dynamic = 'force-dynamic'
+
 import { GlassPanel } from '@/components/admin/GlassPanel'
 import { StatCard } from '@/components/admin/StatCard'
 import { OverviewCharts } from '@/components/admin/OverviewCharts'

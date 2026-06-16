@@ -1,7 +1,8 @@
 // src/lib/prisma.ts
-// Global Prisma client singleton with Neon cold-start retry logic
-// Neon free tier suspends after ~5 min — first query can timeout while waking up
-// We retry up to 3 times with exponential backoff to handle this transparently
+// Lazy Prisma singleton — defers new PrismaClient() to the first actual query.
+// This prevents Vercel build failures: DATABASE_URL is absent at module-import
+// time on build servers, but always present at runtime. Without lazy init,
+// any route that imports this module throws during "collect page data" phase.
 
 import { PrismaClient } from '@prisma/client'
 
@@ -9,23 +10,24 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
 }
 
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
+function createPrismaClient() {
+  return new PrismaClient({
     log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
-    datasources: {
-      db: {
-        url: process.env.DATABASE_URL,
-      },
-    },
   })
-
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma
 }
 
-// ─── Retry wrapper for Neon cold-start tolerance ───────────────────────────────
-// Wraps any Prisma query with automatic retry on connection pool timeout
+// Proxy intercepts the first property access and initializes PrismaClient then.
+// From the caller's perspective prisma.user.findMany() works identically.
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_, prop: string | symbol) {
+    if (!globalForPrisma.prisma) {
+      globalForPrisma.prisma = createPrismaClient()
+    }
+    return Reflect.get(globalForPrisma.prisma, prop, globalForPrisma.prisma)
+  },
+})
+
+// ─── Retry wrapper for Neon cold-start tolerance ──────────────────────────────
 const RETRYABLE_CODES = ['P1001', 'P1008', 'P1017', 'P2024']
 
 export async function withRetry<T>(
@@ -41,7 +43,7 @@ export async function withRetry<T>(
       const isRetryable =
         RETRYABLE_CODES.includes(code ?? '') ||
         String(err).includes('connection pool') ||
-        String(err).includes('Can\'t reach database') ||
+        String(err).includes("Can't reach database") ||
         String(err).includes('Timed out fetching')
 
       if (isRetryable && attempt < retries) {
